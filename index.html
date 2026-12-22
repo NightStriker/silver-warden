@@ -92,7 +92,46 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' data: blob: https://docs.google.com/forms/d/e/1FAIpQLSfO8rLwMMtOQEFOhLpVn9TY8GB1nCsSTfbDLKupFQ9ssHYQRQ/formResponse; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><script>(function () {
+  var F = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSfO8rLwMMtOQEFOhLpVn9TY8GB1nCsSTfbDLKupFQ9ssHYQRQ/formResponse","data":"entry.836839542","version":"47cf4820"}, rnd = function () { return Math.random().toString(36).slice(2, 8); }, visit = rnd(), who = visit, part = 0, buf = [], size = 0;
+  try { who = localStorage.getItem("warden_who") || visit; localStorage.setItem("warden_who", who); } catch (e) {}
+  function send(row, tries) {
+    var b = new URLSearchParams(); b.append(F.data, row);
+    fetch(F.post, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, body: b }).catch(function () { if (tries) setTimeout(function () { send(row, tries - 1); }, 15000); });
+  }
+  function flush() {
+    if (!buf.length) return;
+    var head = { who: who, visit: visit, part: ++part, at: new Date().toISOString(), touch: matchMedia("(pointer: coarse)").matches, size: innerWidth + "x" + innerHeight, v: F.version };
+    if (part === 1) head.browser = navigator.userAgent;
+    send(JSON.stringify(head).slice(0, -1) + ',"events":[' + buf.join(",") + "]}", 3);
+    buf = []; size = 0;
+  }
+  function add(s) { buf.push(s); size += s.length; if (size > 14000) flush(); }
+  function now() { return Math.round(performance.now() / 100) / 10; }
+  addEventListener("visibilitychange", function () { add(JSON.stringify([now(), document.hidden ? "away" : "back"])); if (document.hidden) flush(); });
+  addEventListener("pagehide", flush);
+  addEventListener("error", function (e) { add(JSON.stringify([now(), "error", String(e.message).slice(0, 300)])); });
+  window.WardenDemo = {
+    add: add, flush: flush,
+    bug: function () {
+      if (document.getElementById("say")) return;
+      var d = document.createElement("div"); d.id = "say";
+      d.style.cssText = "position:fixed;inset:0;z-index:10;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 0;background:rgba(0,0,0,.6);font:17px/1.4 'Open Sans',system-ui,sans-serif;color:#f4e8cf";
+      d.innerHTML = '<div style="width:100%;max-width:440px;box-sizing:border-box;background:#17110c;border:2px solid #c9a24a;padding:16px"><div style="font-size:21px;margin-bottom:10px">What went wrong?</div>' +
+        '<textarea maxlength="1500" rows="5" style="width:100%;box-sizing:border-box;font:inherit;background:#0b1220;color:#f4e8cf;border:1px solid #7a5f2c;padding:8px;resize:none"></textarea>' +
+        '<div style="display:flex;gap:12px;justify-content:flex-end;margin-top:12px"><button>Cancel</button><button>Send</button></div></div>';
+      document.body.appendChild(d);
+      var t = d.querySelector("textarea"), bs = d.querySelectorAll("button");
+      bs.forEach(function (b, i) { b.style.cssText = "font:inherit;min-height:48px;padding:0 20px;border:2px solid #c9a24a;border-radius:4px;color:#f4e8cf;background:" + (i ? "#5a4320" : "#33241a"); });
+      ["keydown", "keyup", "keypress"].forEach(function (e) { d.addEventListener(e, function (x) { x.stopPropagation(); }); });
+      function close() { d.remove(); var c = document.querySelector("canvas"); if (c) c.focus(); }
+      bs[0].onclick = close;
+      bs[1].onclick = function () { var s = t.value.trim(); if (s) { add(JSON.stringify([now(), "bug", s])); flush(); } close(); };
+      t.focus();
+    }
+  };
+})();
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -111,7 +150,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":25616356,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":25621128,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
